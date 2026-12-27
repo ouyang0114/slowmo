@@ -230,7 +230,7 @@ func show_game_over(final_score: int, survive: float) -> void:
 	message.text = "GAME OVER"
 	message.show()
 
-	result.text = "得分 %d    存活 %s" % [final_score, _format_time(survive)]
+	result.text = "SCORE %d    TIME %s" % [final_score, _format_time(survive)]
 	result.show()
 
 	await get_tree().create_timer(1.0).timeout
