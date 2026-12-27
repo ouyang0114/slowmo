@@ -20,3 +20,6 @@ desktop.ini
 .vscode/
 .idea/
 *.tmp
+
+# 导出构建产物
+build/
