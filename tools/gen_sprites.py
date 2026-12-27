@@ -16,6 +16,8 @@ ENEMY_BODY = (255, 107, 91, 255)
 ENEMY_RIM = (143, 43, 34, 255)
 PICKUP_BODY = (255, 194, 75, 255)
 PICKUP_RIM = (184, 119, 15, 255)
+HEART_LINE = (214, 48, 45, 255)
+HEART_EMPTY = (170, 170, 165, 255)
 
 
 def canvas(size):
@@ -100,6 +102,84 @@ def make_glow(size=64):
     return finish(img, size)
 
 
+def heart_pts(cx, cy, half_w, steps=256):
+    """经典心形参数方程，按包围盒等比缩放并居中到 (cx, cy)。"""
+    raw = []
+    for i in range(steps):
+        t = 2 * math.pi * i / steps
+        x = 16 * math.sin(t) ** 3
+        y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        raw.append((x, -y))
+    xs = [p[0] for p in raw]
+    ys = [p[1] for p in raw]
+    k = (2.0 * half_w) / (max(xs) - min(xs))
+    ox = (min(xs) + max(xs)) / 2.0
+    oy = (min(ys) + max(ys)) / 2.0
+    return [(cx + (x - ox) * k, cy + (y - oy) * k) for x, y in raw]
+
+
+def make_heart(size=64, stroke=5.0, color=HEART_LINE, filled=False):
+    """爱心：filled=False 只描边，filled=True 实心填充。"""
+    img = canvas(size)
+    d = ImageDraw.Draw(img)
+    c = size * S / 2.0
+    pts = heart_pts(c, c, 20.0 * S)
+    w = max(1, int(round(stroke * S)))
+    if filled:
+        d.polygon(pts, fill=color)
+    d.line(pts + [pts[0]], fill=color, width=w, joint="curve")
+    return finish(img, size)
+
+
+def make_pause(size=64, color=(255, 255, 255, 255)):
+    """两条圆角竖条组成的暂停图标。"""
+    img = canvas(size)
+    d = ImageDraw.Draw(img)
+    c = size * S / 2.0
+    w = 10 * S
+    h = 40 * S
+    gap = 10 * S
+    r = 4 * S
+    top = c - h / 2.0
+    bot = c + h / 2.0
+    d.rounded_rectangle([c - gap / 2 - w, top, c - gap / 2, bot], radius=r, fill=color)
+    d.rounded_rectangle([c + gap / 2, top, c + gap / 2 + w, bot], radius=r, fill=color)
+    return finish(img, size)
+
+
+def make_play(size=64, color=(255, 255, 255, 255)):
+    """向右的播放三角，用于暂停后恢复。"""
+    img = canvas(size)
+    d = ImageDraw.Draw(img)
+    c = size * S / 2.0
+    h = 38 * S
+    w = 32 * S
+    left = c - w / 2.0 + 2 * S
+    pts = [(left, c - h / 2.0), (left, c + h / 2.0), (left + w, c)]
+    d.polygon(pts, fill=color)
+    return finish(img, size)
+
+
+def make_ring(size=128, radius=54.0, stroke=2.6, color=(120, 235, 215, 255)):
+    """细圆环，用作擦弹时的扩散反馈。"""
+    img = canvas(size)
+    d = ImageDraw.Draw(img)
+    c = size * S / 2.0
+    r = radius * S
+    d.ellipse([c - r, c - r, c + r, c + r], outline=color, width=max(1, int(round(stroke * S))))
+    return finish(img, size)
+
+
+def make_dot(size=16, radius=6.5, color=(255, 255, 255, 255)):
+    """粒子用的小圆点。"""
+    img = canvas(size)
+    d = ImageDraw.Draw(img)
+    c = size * S / 2.0
+    r = radius * S
+    d.ellipse([c - r, c - r, c + r, c + r], fill=color)
+    return finish(img, size)
+
+
 def build():
     os.makedirs(OUT, exist_ok=True)
     c64 = 64 * S / 2.0
@@ -113,6 +193,13 @@ def build():
         "pickup_energy.png": rimmed(32, star(p32, p32, 13 * S, 5.5 * S, rot=-90),
                                     PICKUP_BODY, PICKUP_RIM, rim_px=2.0, r_ref=13.0),
         "player_glow.png": make_glow(),
+        "ui_heart.png": make_heart(filled=True),
+        "ui_heart_empty.png": make_heart(color=HEART_EMPTY),
+        "ui_pause.png": make_pause(),
+        "ui_play.png": make_play(),
+        "fx_graze_ring.png": make_ring(),
+        "fx_dot.png": make_dot(),
+        "fx_shockwave.png": make_ring(size=256, radius=110.0, stroke=5.0),
     }
     for name, img in items.items():
         img.save(os.path.join(OUT, name))

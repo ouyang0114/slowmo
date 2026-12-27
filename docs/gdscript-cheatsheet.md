@@ -29,7 +29,7 @@ C 里你要写 `int hp = 10;`，在 GDScript 里类型写在**冒号后面**，�
 
 ```gdscript
 func add(a: int, b: int) -> int:
-    return a + b
+	return a + b
 ```
 
 缩进是语法的一部分，**没有大括号**，用 4 个空格（Tab 也行，但别混用）。函数体全部缩进。
@@ -38,28 +38,28 @@ func add(a: int, b: int) -> int:
 
 ```gdscript
 if hp <= 0:
-    die()
+	die()
 elif hp < 20:
-    print("危险")
+	print("危险")
 else:
-    pass                      # pass 表示"这里什么都不做"，不能留空
+	pass                      # pass 表示"这里什么都不做"，不能留空
 
 for i in range(5):            # 0 1 2 3 4
-    print(i)
+	print(i)
 
 for mob in mobs:              # 遍历数组
-    mob.queue_free()
+	mob.queue_free()
 
 while hp > 0:
-    hp -= 1
+	hp -= 1
 
 match state:                  # 类似 switch，但不需要 break
-    "idle":
-        pass
-    "run":
-        pass
-    _:                        # 默认分支
-        pass
+	"idle":
+		pass
+	"run":
+		pass
+	_:                        # 默认分支
+		pass
 ```
 
 ## 4. 数组和字典
@@ -87,13 +87,13 @@ extends CharacterBody2D       # 这个脚本"是"一个 CharacterBody2D
 
 ```gdscript
 func _ready() -> void:
-    pass          # 节点进入场景树时调用一次，放初始化代码
+	pass          # 节点进入场景树时调用一次，放初始化代码
 
 func _process(delta: float) -> void:
-    pass          # 每帧调用，delta 是这帧耗时（秒）
+	pass          # 每帧调用，delta 是这帧耗时（秒）
 
 func _physics_process(delta: float) -> void:
-    pass          # 固定频率调用（默认 60 次/秒），物理相关都写这里
+	pass          # 固定频率调用（默认 60 次/秒），物理相关都写这里
 ```
 
 **为什么都要乘 `delta`**：不同电脑帧率不同。`position.x += 400 * delta` 表示每秒移动 400 像素，跟帧率无关。不乘 `delta` 的游戏，在快电脑上动作会快一倍。
@@ -124,7 +124,7 @@ hit.emit(10)                  # 2. 发射
 hit.connect(_on_hit)          # 3. 连接（4.x 写法，不要用旧教程里的 connect("hit", ...)）
 
 func _on_hit(points: int) -> void:
-    score += points
+	score += points
 ```
 
 内置信号同理：`$Button.pressed.connect(_on_pressed)`。
@@ -135,9 +135,9 @@ func _on_hit(points: int) -> void:
 @export var mob_scene: PackedScene    # 在检查器里把场景文件拖进来
 
 func spawn():
-    var mob = mob_scene.instantiate()  # 造一个
-    mob.position = Vector2(100, 0)
-    add_child(mob)                     # 挂到当前节点下，它才"活"过来
+	var mob = mob_scene.instantiate()  # 造一个
+	mob.position = Vector2(100, 0)
+	add_child(mob)                     # 挂到当前节点下，它才"活"过来
 ```
 
 ## 10. 输入
@@ -145,7 +145,7 @@ func spawn():
 ```gdscript
 # 单键判断（写在 _process 里）
 if Input.is_action_pressed("ui_accept"):
-    pass
+	pass
 
 # 方向输入，返回一个长度不超过 1 的向量
 var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")

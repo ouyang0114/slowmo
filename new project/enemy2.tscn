@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7nely671ohp1"]
+
+[ext_resource type="Script" uid="uid://dlt4has8gyei3" path="res://new project/enemy2.gd" id="1_4mqss"]
+[ext_resource type="Texture2D" uid="uid://bf3o4oyo8xqtk" path="res://art/enemy_triangle.png" id="1_a5hcx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eem44"]
+radius = 22.0
+
+[node name="enemy2" type="RigidBody2D" unique_id=667570908 groups=["mobs"]]
+position = Vector2(535, 322)
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_4mqss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1052461087]
+shape = SubResource("CircleShape2D_eem44")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1542070453]
+texture = ExtResource("1_a5hcx")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1371052607]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

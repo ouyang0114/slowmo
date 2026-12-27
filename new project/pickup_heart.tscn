@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://new project/pickup_heart.gd" id="1_heart"]
+[ext_resource type="Texture2D" path="res://art/ui_heart.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heart"]
+radius = 22.0
+
+[node name="pickup_heart" type="Area2D" groups=["pickups"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_heart")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_heart")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_tex")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
